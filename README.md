@@ -3,8 +3,11 @@
 A Terminal RSS feed reader for the Honkai Star Rail subreddit
 --------------------------------------------------------------  
 after git clone, run:
-``` python -m venv venv
-    pip install -r piprequirements.txt
-``` python3 hsr-rss.py
+----------------------
 
+```bash
+ python -m venv venv
+ pip install -r piprequirements.txt
+ python3 hsr-rss.py
+```
 
