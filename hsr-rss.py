@@ -1,8 +1,21 @@
+import requests
 import feedparser
 from bs4 import BeautifulSoup
 
-link = "https://www.reddit.com/r/HonkaiStarRail/.rss"
-feedfromurl = feedparser.parse(link) #parses the url link
+url = "https://old.reddit.com/r/HonkaiStarRail/.rss"
+
+headers = {
+    "User-Agent": "Mozilla/5.0 (X11; Linux x86_64)",
+    "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8"
+}
+
+# Step 1: fetch RSS using requests
+resp = requests.get(url, headers=headers)
+print("HTTP status:", resp.status_code)
+
+# Step 2: parse the RSS with feedparser
+feedfromurl = feedparser.parse(resp.text)
+print("Entries:", len(feedfromurl.entries))
 
 cleanedpostarr = [] #the final clean array 
 
